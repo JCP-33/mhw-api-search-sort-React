@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Monster from "./Pages/Monster";
 import "./index.css";
 import Home from "./Pages/Home";

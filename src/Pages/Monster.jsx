@@ -67,7 +67,7 @@ export default function Monster({ capitalizeWords }) {
             <>
               <h1 className="monster-page__title">{monster.name}</h1>
               <figure className="monster-page__img--wrapper">
-                <img src={`./monsters/${monster.name}.png`} alt="" />
+                <img src={`${process.env.PUBLIC_URL}/monsters/${monster.name}.png`} alt="" />
               </figure>
               <div className="monster-page__prop--wrapper">
                 <h2 className="monster-page__prop--title">Description:</h2>

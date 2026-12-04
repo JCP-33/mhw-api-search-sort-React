@@ -1,4 +1,5 @@
 import React from 'react'
+import MHWorldLogo from '../assets/MHWorld-Logo.png'
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
           <a href="#">
             <figure className="footer__logo">
               <img
-                src="assets/MHWorld-Logo.png"
+                src={MHWorldLogo}
                 className="footer__logo--img"
                 alt=""
               />
