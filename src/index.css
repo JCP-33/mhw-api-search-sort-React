@@ -152,6 +152,11 @@ header {
   box-shadow: 0 8px 24px;
 }
 
+.monster:hover {
+  transform: scale(1.01
+  );
+}
+
 .monster__specs {
   text-align: center;
 }
@@ -327,5 +332,9 @@ footer {
   .banner__title {
     text-align: center;
     font-size: 24px;
+  }
+  .filter__menu--wrapper {
+    display: flex;
+    flex-direction: column;
   }
 }

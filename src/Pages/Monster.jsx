@@ -4,10 +4,11 @@ import Footer from "../Components/Footer";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 
-export default function Monster({ monsters, loading, capitalizeWords }) {
+export default function Monster({ capitalizeWords }) {
   const navigate = useNavigate();
   const { id } = useParams();
   const [monster, setMonster] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   async function fetchMonster() {
     const { data } = await axios.get(`https://mhw-db.com/monsters/${id}`);
@@ -16,6 +17,9 @@ export default function Monster({ monsters, loading, capitalizeWords }) {
 
   useEffect(() => {
     fetchMonster();
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
   }, []);
 
   return (

@@ -19,8 +19,8 @@ function App() {
   useEffect(() => {
     fetchMonsters();
     setTimeout(() => {
-      setLoading(false)
-    }, 500)
+      setLoading(false);
+    }, 500);
   }, []);
 
   function capitalizeWords(text = "") {
@@ -48,7 +48,6 @@ function App() {
             element={
               <Monster
                 monsters={monsters}
-                loading={loading}
                 capitalizeWords={capitalizeWords}
               />
             }

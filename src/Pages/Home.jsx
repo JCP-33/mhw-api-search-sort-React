@@ -1,16 +1,53 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import MonsterCard from "../Components/MonsterCard";
 import Nav from "../Components/Nav";
 import Footer from "../Components/Footer";
 import Header from "../Components/Header";
-import axios from "axios";
 
-export default function Home({monsters, loading, capitalizeWords}) {
+export default function Home({ monsters, loading, capitalizeWords }) {
+  const [type, setType] = useState("");
+  const [species, setSpecies] = useState("");
+  const [element, setElement] = useState("");
+  const [weakness, setWeakness] = useState("");
+  const [resistance, setResistance] = useState("");
+  const [query, setQuery] = useState("");
+
+  const filteredMonsters = useMemo(() => {
+    const results = query.trim().toLowerCase();
+
+    return monsters.filter((monster) => {
+      const resultsMatch =
+        !results || monster.name?.toLowerCase().includes(results);
+
+      const typeMatch = !type || monster.type === type;
+      const speciesMatch = !species || monster.species === species;
+      const elementMatch = !element || monster.elements?.includes(element);
+
+      const weaknessMatch =
+        !weakness ||
+        monster.weaknesses?.some(
+          (item) => item.element === weakness && item.stars === 3,
+        );
+
+      const resistanceMatch =
+        !resistance ||
+        monster.resistances?.some((item) => item.element === resistance);
+
+      return (
+        resultsMatch &&
+        typeMatch &&
+        speciesMatch &&
+        elementMatch &&
+        weaknessMatch &&
+        resistanceMatch
+      );
+    });
+  }, [monsters, query, type, species, element, weakness, resistance]);
 
   return (
     <>
       <Nav />
-      <Header />
+      <Header monsters={monsters} query={query} setQuery={setQuery} />
       <div id="monsters">
         <div className="container">
           <div className="row">
@@ -19,7 +56,11 @@ export default function Home({monsters, loading, capitalizeWords}) {
               <div className="filter__menu--wrapper">
                 <div className="filter__menu--option">
                   <h4>Type:</h4>
-                  <select defaultValue={"Type"} name="type" id="type">
+                  <select
+                    onChange={(event) => setType(event.target.value)}
+                    name="type"
+                    id="type"
+                  >
                     <option value="">Any</option>
                     <option value="small">Small</option>
                     <option value="large">Large</option>
@@ -27,7 +68,11 @@ export default function Home({monsters, loading, capitalizeWords}) {
                 </div>
                 <div className="filter__menu--option">
                   <h4>Species:</h4>
-                  <select defaultValue={"Species"} name="species" id="species">
+                  <select
+                    onChange={(event) => setSpecies(event.target.value)}
+                    name="species"
+                    id="species"
+                  >
                     <option value="">Any</option>
                     <option value="bird wyvern">Bird Wyverns</option>
                     <option value="brute wyvern">Brute Wyverns</option>
@@ -44,7 +89,11 @@ export default function Home({monsters, loading, capitalizeWords}) {
                 </div>
                 <div className="filter__menu--option">
                   <h4>Element:</h4>
-                  <select defaultValue={"Element"} name="element" id="element">
+                  <select
+                    onChange={(event) => setElement(event.target.value)}
+                    name="element"
+                    id="element"
+                  >
                     <option value="">Any</option>
                     <option value="fire">Fire</option>
                     <option value="water">Water</option>
@@ -56,7 +105,7 @@ export default function Home({monsters, loading, capitalizeWords}) {
                 <div className="filter__menu--option">
                   <h4>Resistance:</h4>
                   <select
-                    defaultValue={"Resistance"}
+                    onChange={(event) => setResistance(event.target.value)}
                     name="resistance"
                     id="resistance"
                   >
@@ -71,7 +120,7 @@ export default function Home({monsters, loading, capitalizeWords}) {
                 <div className="filter__menu--option">
                   <h4>Weakness:</h4>
                   <select
-                    defaultValue={"Weakness"}
+                    onChange={(event) => setWeakness(event.target.value)}
                     name="weakness"
                     id="weakness"
                   >
@@ -86,7 +135,20 @@ export default function Home({monsters, loading, capitalizeWords}) {
               </div>
             </div>
             <div className="monster__list">
-              <MonsterCard monsters={monsters} loading={loading} capitalizeWords={capitalizeWords} />
+              {loading ? (
+                <MonsterCard loading={true} />
+              ) : filteredMonsters.length === 0 ? (
+                <p>Monster does not exist.</p>
+              ) : (
+                filteredMonsters.map((monster) => (
+                  <MonsterCard
+                    key={monster.id}
+                    monster={monster}
+                    loading={loading}
+                    capitalizeWords={capitalizeWords}
+                  />
+                ))
+              )}
             </div>
           </div>
         </div>
