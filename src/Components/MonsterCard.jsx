@@ -24,7 +24,7 @@ export default function MonsterCard({ monster, capitalizeWords, loading }) {
           <div className="monster__content">
             <figure className="monster__img--wrapper">
               <img
-                src={`monsters/${monster.name}.png`}
+                src={`./monsters/${monster.name}.png`}
                 alt=""
                 className="monster__img"
               />
