@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import MonsterCard from "../Components/MonsterCard";
 import Nav from "../Components/Nav";
 import Footer from "../Components/Footer";
